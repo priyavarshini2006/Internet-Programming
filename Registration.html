@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Portal User Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #73d5fd;
+        }
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: #e1d5fd;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        input[type="submit"] {
+            background: #7947a3;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let qualification = document.getElementById("qualification").value.trim();
+            let experience = document.getElementById("experience").value.trim();
+            let resume = document.getElementById("resume").value;
+            let namePattern = /^[A-Za-z ]+$/;
+            let emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            let phonePattern = /^[0-9]{10}$/;
+            let resumePattern = /\.(pdf|doc|docx)$/i;
+            if (name === "") {
+                alert("Name is required");
+                return false;
+            }
+            if (!namePattern.test(name)) {
+                alert("Invalid Name");
+                return false;
+            }
+            if (email === "") {
+                alert("Email is required");
+                return false;
+            }
+            if (!emailPattern.test(email)) {
+                alert("Invalid Email");
+                return false;
+            }
+            if (!phonePattern.test(phone)) {
+                alert("Enter a valid 10-digit Mobile Number");
+                return false;
+            }
+            if (qualification === "") {
+                alert("Qualification is required");
+                return false;
+            }
+            if (experience === "") {
+                alert("Experience is required");
+                return false;
+            }
+            if (resume === "") {
+                alert("Please upload your Resume");
+                return false;
+            }
+            if (!resumePattern.test(resume)) {
+                alert("Only PDF, DOC and DOCX files are allowed");
+                return false;
+            }
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h2>Job Portal Registration Form</h2>
+    <form onsubmit="return validateForm()">
+        <label>Full Name</label>
+        <input type="text" id="name">
+        <label>Email</label>
+        <input type="text" id="email">
+        <label>Mobile Number</label>
+        <input type="text" id="phone">
+        <label>Qualification</label>
+        <input type="text" id="qualification">
+        <label>Experience (Years)</label>
+        <input type="number" id="experience">
+        <label>Upload Resume</label>
+        <input type="file" id="resume">
+        <br><br>
+        <input type="submit" value="Register">
+    </form>
+</div>
+</body>
+</html>
